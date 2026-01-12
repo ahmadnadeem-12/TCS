@@ -1,0 +1,170 @@
+/* =========================================================
+   PROGRAMS PAGE - Premium Design
+   ========================================================= */
+
+.programsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Program Card */
+.programCard {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(25, 15, 40, 0.9) 0%, rgba(12, 8, 20, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all var(--transition-normal);
+}
+
+.programCard::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(from 90deg,
+      transparent,
+      rgba(0, 217, 255, 0.4),
+      transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.programCard::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: linear-gradient(145deg, rgba(25, 15, 40, 0.95) 0%, rgba(12, 8, 20, 0.98) 100%);
+  border-radius: calc(var(--radius-lg) - 1px);
+}
+
+.programCard:hover {
+  transform: translateY(-8px);
+}
+
+.programCard:hover::before {
+  opacity: 1;
+  animation: borderSpin 4s linear infinite;
+}
+
+.programInner {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem;
+}
+
+/* Program Icon */
+.programIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  background: var(--gradient-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 8px 25px rgba(0, 217, 255, 0.2);
+}
+
+.programTitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.programDesc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+/* Program Stats */
+.programStats {
+  display: flex;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.programStat {
+  display: flex;
+  flex-direction: column;
+}
+
+.programStatValue {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.programStatLabel {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Program Actions */
+.programActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* Program Type Badges */
+.programType {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.programType.workshop {
+  background: linear-gradient(135deg, rgba(155, 89, 182, 0.2) 0%, rgba(142, 68, 173, 0.2) 100%);
+  border: 1px solid rgba(155, 89, 182, 0.5);
+  color: #bb6bd9;
+}
+
+.programType.bootcamp {
+  background: linear-gradient(135deg, rgba(220, 39, 67, 0.2) 0%, rgba(194, 52, 165, 0.2) 100%);
+  border: 1px solid rgba(220, 39, 67, 0.5);
+  color: #ff8fa3;
+}
+
+.programType.competition {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  color: #ffd700;
+}
+
+.programType.talk {
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.2) 0%, rgba(0, 153, 204, 0.2) 100%);
+  border: 1px solid rgba(0, 217, 255, 0.5);
+  color: #00d9ff;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .programsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .programStats {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
